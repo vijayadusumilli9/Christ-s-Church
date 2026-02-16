@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Christ's Church</title>
+    <link rel="stylesheet" href="/static/style.css?v=EVENTS_TALL_FIX">
+    <style>
+        .event-row {
+            padding: 15px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .event-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .event-row:first-child {
+            padding-top: 0;
+        }
+        .event-mini-header {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 5px;
+        }
+        .event-mini-icon { font-size: 1.2rem; }
+        
+        @media (max-width: 768px) {
+            .schedule-card { margin-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo"><img src="/static/images/CC horizontal.png" alt="Christ's Church"></a>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+        <nav>
+            <ul id="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/new-here">About us</a></li>
+                <li><a href="/next-step">Next Steps</a></li>
+                <li><a href="/get-connected">Find community</a></li>
+                <li><a href="/events">Events</a></li>
+                <li><a href="/give">Give</a></li>
+                <li><a href="/watch" class="nav-btn">Watch Online</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-section" style="background-image: url('/static/images/slide3.webp'); min-height: 70vh;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Weekly Events</h1>
+            <p class="hero-subtitle">Join us for worship and community.</p>
+        </div>
+    </section>
+
+    <section class="badge-section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--primary);">Our Calendar</h2>
+                <div style="width: 60px; height: 4px; background: var(--accent); margin: 15px auto;"></div>
+            </div>
+
+            <div class="badge-container">
+                
+                {% for day, events in grouped_events %}
+                
+                <div class="schedule-card">
+                    <h3 class="day-header" style="border-bottom: 2px solid var(--accent);">{{ day }}</h3>
+                    
+                    {% for event in events %}
+                    <div class="event-row">
+                        <div class="event-mini-header">
+                            <span class="event-mini-icon">{{ event.icon }}</span>
+                            <span class="event-time" style="color: var(--accent); font-weight: 700;">{{ event.time }}</span>
+                        </div>
+                        <div class="event-title" style="font-size: 1.2rem; font-weight: 600;">{{ event.title }}</div>
+                        <p class="event-desc" style="color: #666; font-size: 0.95rem;">{{ event.description }}</p>
+                    </div>
+                    {% endfor %}
+
+                </div>
+                
+                {% endfor %}
+
+            </div>
+            
+            {% if not grouped_events %}
+            <div style="text-align: center; padding: 20px;">
+                <p>No events scheduled right now. Check back soon!</p>
+            </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Visit</h4>
+                <a href="#">3370 Upper Bellbrook Rd<br>Bellbrook, OH 45305</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="/new-here">New Here</a>
+                <a href="/next-step">Next Steps</a>
+                <a href="/get-connected">Groups</a>
+            </div>
+            <div class="footer-col">
+                <h4>Media</h4>
+                <a href="/watch">Watch Online</a>
+                <a href="/watch">Sermon Archive</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="#">(937) 427-3436</a>
+                <a href="#">admin@ccbellbrook.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

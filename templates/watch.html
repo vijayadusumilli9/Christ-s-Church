@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Online - Christ's Church</title>
+    <link rel="stylesheet" href="/static/style.css?v=90002">
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo"><img src="/static/images/CC horizontal.png" alt="Christ's Church"></a>
+        <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+        <nav>
+            <ul id="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/new-here">About us</a></li>
+                <li><a href="/next-step">Next Steps</a></li>
+                <li><a href="/get-connected">Find community</a></li>
+                <li><a href="/events">Events</a></li>
+                <li><a href="/give">Give</a></li>
+                <li><a href="/watch" class="nav-btn">Watch Online</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-section" style="background-image: url('/static/images/slide5.webp'); min-height: 40vh;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Watch Online</h1>
+            <p class="hero-subtitle">Worship with us from wherever you are.</p>
+        </div>
+    </section>
+
+    <div style="background: var(--accent); color: white; text-align: center; padding: 15px; font-weight: 700; letter-spacing: 1px; font-size: 0.9rem;">
+        🔴 JOIN US EVERY SUNDAY @ 10:30 AM
+    </div>
+
+    <section class="split-section" style="padding: 80px 20px;">
+        <div class="split-image" style="height: 400px; padding: 0; overflow: hidden; background: #000;">
+            <iframe id="featured-iframe" 
+                    style="width: 100%; height: 100%;" 
+                    src="" 
+                    title="Latest Sermon" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+        </div>
+        
+        <div class="split-text">
+            <span style="color: var(--accent); font-weight: bold; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Latest Message</span>
+            <h2 id="featured-title" style="font-size: 2.2rem; margin-top: 10px; margin-bottom: 20px;">Loading latest video...</h2>
+            <p id="featured-date" style="margin-bottom: 30px; font-size: 1.1rem; color: #555;">
+                Please wait while we fetch the latest sermon from YouTube.
+            </p>
+            <div style="display: flex; gap: 15px;">
+                <a id="featured-link" href="#" target="_blank" class="btn btn-primary">Watch on YouTube</a>
+                <a href="https://www.youtube.com/@christschurchbellbrook7750" target="_blank" class="btn btn-transparent" style="color: var(--primary); border-color: var(--primary);">View Channel</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="badge-section" style="background: var(--off-white); padding-top: 80px;">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 60px auto;">
+            <h2 class="section-title" style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--primary);">Recent Messages</h2>
+            <div style="width: 80px; height: 4px; background: var(--accent); margin: 20px auto;"></div>
+        </div>
+
+        <div id="video-grid" class="badge-container" style="grid-template-columns: repeat(3, 1fr); gap: 30px;">
+            <p style="text-align: center; grid-column: span 3; color: #888;">Loading recent videos...</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+            <a href="https://www.youtube.com/@christschurchbellbrook7750" target="_blank" class="btn btn-primary">Visit Our YouTube Channel</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Visit</h4>
+                <a href="#">3370 Upper Bellbrook Rd<br>Bellbrook, OH 45305</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="/new-here">New Here</a>
+                <a href="/next-step">Next Steps</a>
+                <a href="/get-connected">Groups</a>
+            </div>
+            <div class="footer-col">
+                <h4>Media</h4>
+                <a href="/watch">Watch Online</a>
+                <a href="/watch">Sermon Archive</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="#">(937) 427-3436</a>
+                <a href="#">admin@ccbellbrook.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Your Channel ID
+            const channelID = 'UCTxtjKi2InB5NakFP6DGQhw';
+            // We use rss2json to convert YouTube's XML feed to JSON so browsers can read it
+            const rssUrl = `https://api.rss2json.com/v1/api.json?rss_url=https://www.youtube.com/feeds/videos.xml?channel_id=${channelID}`;
+
+            fetch(rssUrl)
+                .then(response => response.json())
+                .then(data => {
+                    const items = data.items;
+                    if (!items || items.length === 0) return;
+
+                    // --- 1. SETUP FEATURED VIDEO (Top Item) ---
+                    const latest = items[0];
+                    const videoId = latest.guid.split('video:')[1]; // Extract ID
+                    const dateObj = new Date(latest.pubDate);
+                    
+                    // Update HTML Elements
+                    document.getElementById('featured-iframe').src = `https://www.youtube.com/embed/${videoId}`;
+                    document.getElementById('featured-title').innerText = latest.title;
+                    document.getElementById('featured-date').innerText = "Uploaded: " + dateObj.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                    document.getElementById('featured-link').href = latest.link;
+
+                    // --- 2. SETUP RECENT VIDEOS (Items 1-6) ---
+                    const gridContainer = document.getElementById('video-grid');
+                    gridContainer.innerHTML = ""; // Clear loading text
+
+                    // Loop through the next 6 videos
+                    for (let i = 1; i < 7; i++) {
+                        if (i >= items.length) break; // Stop if not enough videos
+
+                        const video = items[i];
+                        const vId = video.guid.split('video:')[1];
+                        const vDate = new Date(video.pubDate);
+                        const month = vDate.toLocaleDateString('en-US', { month: 'short' });
+                        const day = vDate.toLocaleDateString('en-US', { day: '2-digit' });
+
+                        // Create the Card HTML
+                        const cardHTML = `
+                            <div class="badge-card" style="text-align: left; padding: 0; overflow: hidden;">
+                                <div style="height: 200px; background-image: url('${video.thumbnail}'); background-size: cover; background-position: center; position: relative;">
+                                    <div style="background: white; color: var(--primary); width: 60px; text-align: center; padding: 8px; position: absolute; top: 15px; left: 15px; border-radius: 4px; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                                        <span style="display: block; font-size: 0.7rem; text-transform: uppercase;">${month}</span>
+                                        <span style="display: block; font-size: 1.3rem; line-height: 1;">${day}</span>
+                                    </div>
+                                    <a href="${video.link}" target="_blank" style="position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.3s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0">
+                                        <span style="font-size: 3rem; color: white;">▶</span>
+                                    </a>
+                                </div>
+                                <div style="padding: 25px;">
+                                    <h3 style="font-size: 1.2rem; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${video.title}</h3>
+                                    <a href="${video.link}" target="_blank" style="color: var(--accent); font-weight: 700; font-size: 0.9rem;">Watch Video →</a>
+                                </div>
+                            </div>
+                        `;
+                        gridContainer.innerHTML += cardHTML;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching videos:', error);
+                    document.getElementById('featured-title').innerText = "Currently Unable to Load Videos";
+                });
+        });
+    </script>
+</body>
+</html>

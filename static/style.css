@@ -1,0 +1,273 @@
+/* ================= GLOBAL VARIABLES & THEME ================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700;900&display=swap');
+
+:root {
+    /* BRAND COLORS */
+    --primary: #1a1a1a;      /* Dark Charcoal */
+    --accent: #f97316;       /* Vibrant Orange */
+    --accent-gradient: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    --light-bg: #ffffff;     
+    --off-white: #f8fafc;    
+    --text-dark: #333333;
+    --card-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    color: var(--text-dark); 
+    background-color: var(--light-bg); 
+    line-height: 1.6;
+    padding-top: 80px; 
+    overflow-x: hidden; 
+}
+
+a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* ================= HEADER & NAVIGATION ================= */
+header {
+    background: rgba(255, 255, 255, 0.98);
+    height: 80px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed; top: 0; left: 0; width: 100%;
+    z-index: 9999;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+
+/* --- UPDATED LOGO STYLE (Fits Horizontal Logo) --- */
+.logo img { 
+    height: auto; 
+    max-height: 55px; /* Fits perfectly inside the 80px header */
+    width: auto; 
+    max-width: 280px; /* Prevents it from getting too wide on mobile */
+}
+
+/* DESKTOP MENU */
+nav ul { display: flex; gap: 25px; align-items: center; list-style: none; }
+nav ul li a { 
+    font-weight: 700; font-size: 0.85rem; text-transform: uppercase; 
+    color: var(--primary); letter-spacing: 0.5px; position: relative;
+}
+nav ul li a:hover { color: var(--accent); }
+
+/* Navigation Button */
+.nav-btn { 
+    background: var(--accent-gradient); color: #fff !important; 
+    padding: 10px 24px; border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3);
+    transition: transform 0.3s ease;
+}
+.nav-btn:hover { transform: translateY(-2px); }
+
+/* Hamburger Menu (Hidden on Desktop) */
+.hamburger { display: none; color: var(--primary); font-size: 1.8rem; cursor: pointer; }
+
+/* ================= HERO SECTION ================= */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 70vh; /* Standard Height for inner pages */
+    padding: 0 20px;
+    background-size: cover; background-position: center;
+    display: flex; flex-direction: column; 
+    align-items: center; justify-content: center;
+    text-align: center;
+}
+
+/* --- NEW: Full Screen Hero (For Home Page Only) --- */
+.hero-fullscreen {
+    min-height: calc(100vh - 80px); /* Fills screen minus header */
+}
+
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+    z-index: 1;
+}
+
+.hero-content { 
+    position: relative; z-index: 10; max-width: 900px; width: 100%;
+}
+
+.hero-section h1 {
+    font-family: 'Playfair Display', serif; 
+    color: #ffffff;
+    font-size: 4rem; 
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    line-height: 1.1;
+}
+
+.hero-subtitle {
+    color: rgba(255,255,255,0.95);
+    font-size: 1.3rem; font-weight: 500;
+    margin-bottom: 30px;
+}
+
+/* ================= SECTIONS & CARDS ================= */
+.badge-section { padding: 80px 20px; background: var(--off-white); }
+
+.badge-container {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+}
+
+/* Badge Card (Standard Box) */
+.badge-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-bottom: 4px solid transparent;
+}
+.badge-card:hover { 
+    transform: translateY(-10px); 
+    border-bottom: 4px solid var(--accent); 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.badge-icon-svg { width: 50px; height: 50px; margin-bottom: 20px; fill: var(--primary); }
+.badge-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primary); margin-bottom: 10px; }
+
+/* Split Section (Image Left, Text Right) */
+.split-section {
+    padding: 100px 20px;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.split-text h2 { 
+    font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--primary); margin-bottom: 20px;
+}
+.split-image {
+    width: 100%; height: 500px;
+    border-radius: 12px;
+    background-size: cover; background-position: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+/* Map Container */
+.map-container {
+    width: 100%; height: 450px; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* ================= EVENTS & SCHEDULE STYLES ================= */
+.schedule-card {
+    background: white; padding: 40px; border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--accent);
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.schedule-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1); 
+}
+
+.day-header {
+    font-family: 'Playfair Display', serif; font-size: 2.5rem;
+    color: var(--primary); margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px;
+}
+
+/* For Calendar Logic */
+.event-row { padding: 15px 0; border-bottom: 1px dashed #eee; }
+.event-row:last-child { border-bottom: none; }
+.event-mini-header { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+.event-mini-icon { font-size: 1.2rem; }
+.event-time { font-weight: 700; color: var(--accent); font-size: 0.9rem; text-transform: uppercase; display: block; }
+.event-title { font-size: 1.2rem; font-weight: 600; color: #333; margin: 3px 0; }
+.event-desc { font-size: 0.95rem; color: #666; line-height: 1.5; }
+
+/* ================= BUTTONS (WITH HOVER EFFECTS) ================= */
+.btn {
+    display: inline-block; padding: 15px 35px;
+    font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;
+    border-radius: 4px; cursor: pointer; transition: all 0.3s ease; border: none; text-align: center;
+}
+
+/* Primary Button (Orange) */
+.btn-primary { background: var(--accent-gradient); color: white; }
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(249, 115, 22, 0.4);
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+}
+
+/* White Button */
+.btn-white { background: white; color: var(--primary); }
+.btn-white:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.3);
+    color: var(--accent);
+}
+
+/* Transparent Button */
+.btn-transparent { background: rgba(255,255,255,0.2); border: 2px solid white; color: white; backdrop-filter: blur(5px); }
+.btn-transparent:hover {
+    background: white; color: var(--primary); transform: translateY(-3px);
+}
+
+/* ================= FOOTER ================= */
+footer { background: #111; color: white; padding: 80px 20px; margin-top: 60px;}
+.footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin: 0 auto; gap: 40px; }
+.footer-col h4 { color: var(--accent); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+.footer-col a { color: #9ca3af; display: block; margin-bottom: 10px; }
+.footer-col a:hover { color: white; padding-left: 5px; } /* Footer link hover */
+
+/* ================= MOBILE OPTIMIZATION ================= */
+@media (max-width: 1024px) {
+    /* Header Fixes */
+    body { padding-top: 70px; }
+    header { height: 70px; padding: 0 20px; }
+    
+    /* --- UPDATED: MOBILE LOGO SIZE --- */
+    .logo img { max-height: 40px; }
+
+    /* Force Hamburger to Right */
+    .hamburger { display: block; margin-left: auto; }
+    
+    /* Mobile Menu Drawer */
+    nav { position: absolute; width: 100%; top: 70px; left: 0; }
+    nav ul {
+        display: none; background: white; flex-direction: column; 
+        padding: 0; margin: 0; box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    nav ul.active { display: flex; }
+    nav ul li { width: 100%; border-bottom: 1px solid #f5f5f5; }
+    nav ul li a { display: block; padding: 15px 20px; color: #333; }
+    
+    /* Grids to 1 Column */
+    .badge-container, .split-section, .footer-grid {
+        grid-template-columns: 1fr !important; gap: 30px;
+    }
+    
+    /* Hero Fixes */
+    .hero-section { min-height: 60vh; } 
+    .split-image { height: 250px !important; }
+}
+
+/* Phone Specifics (Below 768px) */
+@media (max-width: 768px) {
+    .badge-section { padding: 40px 15px; }
+    .badge-card, .schedule-card { padding: 25px 20px; } 
+
+    .day-header { font-size: 1.8rem; margin-bottom: 15px; }
+    .event-title { font-size: 1.1rem; }
+    
+    /* Big Buttons on Mobile */
+    .btn { display: block; width: 100%; margin-bottom: 10px; }
+    .hero-content div { display: block !important; }
+    .hero-content .btn { margin: 5px 0; width: 100%; }
+    
+    .hero-section h1 { font-size: 2.2rem; line-height: 1.15; }
+    .split-text h2 { font-size: 2rem; }
+}

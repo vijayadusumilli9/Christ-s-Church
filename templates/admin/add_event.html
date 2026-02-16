@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Event</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body style="background: #f8fafc; display: flex; align-items: center; justify-content: center; height: 100vh;">
+    <div style="background: white; padding: 40px; border-radius: 10px; width: 100%; max-width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <h2 style="margin-bottom: 20px; font-family: 'Playfair Display', serif;">Add New Event</h2>
+        
+        <form method="POST">
+            <label style="font-weight: bold; display: block; margin-bottom: 5px;">Day</label>
+            <select name="day" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; background: white;">
+                <option value="Sunday">Sunday</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+            </select>
+
+            <label style="font-weight: bold; display: block; margin-bottom: 5px;">Time (e.g. 10:30 AM)</label>
+            <input type="text" name="time" placeholder="10:30 AM" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px;">
+
+            <label style="font-weight: bold; display: block; margin-bottom: 5px;">Icon</label>
+            <select name="icon" style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; background: white;">
+                <option value="☀️">☀️ Sun</option>
+                <option value="📖">📖 Book/Bible</option>
+                <option value="🔥">🔥 Fire/Youth</option>
+                <option value="☕">☕ Coffee</option>
+                <option value="🙏">🙏 Prayer</option>
+                <option value="🎵">🎵 Music</option>
+            </select>
+
+            <label style="font-weight: bold; display: block; margin-bottom: 5px;">Title</label>
+            <input type="text" name="title" placeholder="e.g. Worship Service" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px;">
+
+            <label style="font-weight: bold; display: block; margin-bottom: 5px;">Description</label>
+            <textarea name="description" rows="3" placeholder="Short description..." style="width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit;"></textarea>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; border: none;">Add Event</button>
+            <a href="/admin" style="display:block; text-align:center; margin-top:15px; color: #666; text-decoration: underline;">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

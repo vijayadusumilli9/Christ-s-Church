@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Your Visit - Christ's Church</title>
+    <link rel="stylesheet" href="/static/style.css?v=VISIT_PRO_ICON">
+    <style>
+        .map-container {
+            width: 100%; height: 450px; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); margin-bottom: 50px;
+        }
+        .vibe-card {
+            background: white; padding: 40px 30px; border-radius: 15px;
+            text-align: center; transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-bottom: 5px solid transparent; height: 100%;
+        }
+        .vibe-card:hover {
+            transform: translateY(-10px); border-bottom: 5px solid var(--accent);
+        }
+        .visit-form-container {
+            background: white; padding: 50px; border-radius: 15px;
+            max-width: 600px; margin: 0 auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-label {
+            display: block; font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 0.9rem;
+        }
+        .form-input, .form-select {
+            width: 100%; padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px;
+            font-size: 1rem; background: #f8fafc; transition: border 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .form-input:focus { outline: none; border-color: var(--accent); background: white; }
+        
+        /* ================= POPUP MODAL STYLES ================= */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 10000;
+            display: flex; justify-content: center; align-items: center;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-box {
+            background: white; padding: 50px 40px; border-radius: 20px;
+            text-align: center; max-width: 450px; width: 90%;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        .modal-title {
+            font-family: 'Playfair Display', serif; font-size: 2rem; color: #1a1a1a; margin-bottom: 10px;
+        }
+        .modal-text {
+            color: #666; font-size: 1.1rem; margin-bottom: 30px; line-height: 1.6;
+        }
+        .close-modal {
+            position: absolute; top: 15px; right: 20px; font-size: 1.5rem; color: #999; cursor: pointer;
+        }
+        .close-modal:hover { color: #333; }
+
+        /* --- NEW ANIMATED CHECKMARK STYLES --- */
+        .checkmark-wrapper {
+            width: 80px; height: 80px; margin: 0 auto 20px;
+        }
+        .checkmark-svg {
+            width: 80px; height: 80px; display: block; stroke-width: 2; stroke: #22c55e; stroke-miterlimit: 10;
+            box-shadow: inset 0px 0px 0px #22c55e;
+            animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+            border-radius: 50%;
+        }
+        .checkmark-circle {
+            stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 2; stroke-miterlimit: 10; stroke: #22c55e; fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .checkmark-check {
+            transform-origin: 50% 50%; stroke-dasharray: 48; stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+        @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+        @keyframes fill { 100% { box-shadow: inset 0px 0px 0px 50px #dcfce7; } } /* Light green fill */
+
+        @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .map-container { height: 300px; }
+            .vibe-card { padding: 30px 20px; margin-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo"><img src="/static/images/CC horizontal.png" alt="Christ's Church"></a>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+        <nav>
+            <ul id="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/new-here">About us</a></li>
+                <li><a href="/next-step">Next Steps</a></li>
+                <li><a href="/get-connected">Find community</a></li>
+                <li><a href="/events">Events</a></li>
+                <li><a href="/give">Give</a></li>
+                <li><a href="/watch" class="nav-btn">Watch Online</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          {% if category == 'success' %}
+          <div class="modal-overlay" id="successModal">
+              <div class="modal-box">
+                  <div class="close-modal" onclick="closeModal()">×</div>
+                  
+                  <div class="checkmark-wrapper">
+                      <svg class="checkmark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                          <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                      </svg>
+                  </div>
+                  <h3 class="modal-title">You're All Set!</h3>
+                  <p class="modal-text">Thank you for letting us know you're coming. We can't wait to meet you this Sunday!</p>
+                  <button class="btn btn-primary" onclick="closeModal()">Awesome</button>
+              </div>
+          </div>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <script>
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+    </script>
+    <section class="hero-section" style="background-image: url('/static/images/slide2.webp'); min-height: 50vh;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Plan Your Visit</h1>
+            <p class="hero-subtitle">We can't wait to meet you this Sunday!</p>
+        </div>
+    </section>
+
+    <section class="split-section" style="background: white;">
+        <div style="text-align: left;">
+            <span style="color: var(--accent); font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">Join Us</span>
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--primary); margin: 10px 0 30px;">Sundays @ 10:30 AM</h2>
+            <div style="margin-bottom: 30px;">
+                <h3 style="margin-bottom: 10px;">📍 Location</h3>
+                <p style="font-size: 1.1rem; color: #555;">3370 Upper Bellbrook Rd<br>Bellbrook, OH 45305</p>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 10px;">👋 The Experience</h3>
+                <p style="font-size: 1.1rem; color: #555;">The service lasts about 75 minutes. Expect live music, practical teaching, and a room full of normal people just like you.</p>
+            </div>
+        </div>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3071.728637731778!2d-84.07663892402866!3d39.65590997157193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8840907a3c3c3a3d%3A0x88f0a0d0a0a0a0a0!2s3370%20Upper%20Bellbrook%20Rd%2C%20Bellbrook%2C%20OH%2045305!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <section style="background: var(--off-white); padding: 80px 20px;">
+        <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 15px; color: var(--primary);">What to Expect</h2>
+            <p style="margin-bottom: 60px; color: #666;">No awkward surprises. Just a great Sunday.</p>
+
+            <div class="badge-container">
+                <div class="vibe-card">
+                    <span class="vibe-icon">👕</span>
+                    <h3 style="margin-bottom: 10px; color: var(--primary);">Come As You Are</h3>
+                    <p style="color: #666; font-size: 0.95rem;">Jeans? T-shirt? Suit? We don't have a dress code.</p>
+                </div>
+                <div class="vibe-card">
+                    <span class="vibe-icon">🎈</span>
+                    <h3 style="margin-bottom: 10px; color: var(--primary);">Kids Have A Blast</h3>
+                    <p style="color: #666; font-size: 0.95rem;">Safe, fun, and biblical learning for Birth-5th grade.</p>
+                </div>
+                <div class="vibe-card">
+                    <span class="vibe-icon">☕</span>
+                    <h3 style="margin-bottom: 10px; color: var(--primary);">Coffee On Us</h3>
+                    <p style="color: #666; font-size: 0.95rem;">Grab a free cup of hot coffee and meet someone new.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--primary); padding: 100px 20px;">
+        <div class="visit-form-container">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--primary); text-align: center; margin-bottom: 10px;">Schedule Your Visit</h2>
+            <p style="text-align: center; color: #64748b; margin-bottom: 40px;">Let us know you're coming!</p>
+            
+            <form action="/plan-visit" method="POST">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="name" class="form-input" placeholder="Jane Doe" required>
+                </div>
+
+                <div class="badge-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-input" placeholder="jane@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Visit Date</label>
+                        <input type="date" name="date" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Are you bringing kids?</label>
+                    <select name="kids" class="form-select">
+                        <option value="No">No, just me/us</option>
+                        <option value="Yes">Yes, checking in kids</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Plan My Visit</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Visit</h4>
+                <a href="#">3370 Upper Bellbrook Rd<br>Bellbrook, OH 45305</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="/new-here">New Here</a>
+                <a href="/next-step">Next Steps</a>
+                <a href="/get-connected">Groups</a>
+            </div>
+            <div class="footer-col">
+                <h4>Media</h4>
+                <a href="/watch">Watch Online</a>
+                <a href="/watch">Sermon Archive</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="#">(937) 427-3436</a>
+                <a href="#">admin@ccbellbrook.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

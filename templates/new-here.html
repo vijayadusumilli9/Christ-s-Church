@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Here? - Christ's Church</title>
+    <link rel="stylesheet" href="/static/style.css?v=CALEIGH_LIGHT_ORANGE">
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo"><img src="/static/images/CC horizontal.png" alt="Christ's Church"></a>
+        <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+        <nav>
+            <ul id="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/new-here">About us</a></li>
+                <li><a href="/next-step">Next Steps</a></li>
+                <li><a href="/get-connected">Find community</a></li>
+                <li><a href="/events">Events</a></li>
+                <li><a href="/give">Give</a></li>
+                <li><a href="/watch" class="nav-btn">Watch Online</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-section" style="background-image: url('/static/images/slide2.webp'); min-height: 60vh;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Welcome Home</h1>
+            <p class="hero-subtitle">We are so glad you are checking us out.</p>
+        </div>
+    </section>
+
+    <section class="split-section" style="padding-bottom: 50px;">
+        <div class="split-text">
+            <h2>Who We Are</h2>
+            <p style="font-size: 1.1rem; color: #4b5563; margin-bottom: 20px;">
+                Christ's Church is a fellowship of believers whose supreme desire is to love God and love our neighbor. 
+                It is our purpose to know Jesus Christ, while being conformed to His image by the power of the Holy Spirit.
+            </p>
+            <p style="font-size: 1.1rem; color: #4b5563;">
+                <strong>Service Time:</strong> Sundays @ 10:30 AM<br>
+                <strong>Location:</strong> 3370 Upper Bellbrook Rd, Bellbrook OH
+            </p>
+        </div>
+        <div class="split-image" style="background-image: url('/static/images/slide3.webp'); height: 400px;"></div>
+    </section>
+
+    <section class="badge-section" style="background: #f8fafc; padding-top: 80px;">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 60px auto;">
+            <h2 class="section-title" style="font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--primary);">What We Believe</h2>
+            <div style="width: 80px; height: 4px; background: var(--accent); margin: 20px auto;"></div>
+        </div>
+
+        <div class="badge-container" style="grid-template-columns: repeat(2, 1fr);">
+            
+            <div class="badge-card" style="text-align: left;">
+                <h3>The Bible</h3>
+                <p>We believe the Holy Bible to be the only inspired, infallible and authoritative Word of God.</p>
+            </div>
+
+            <div class="badge-card" style="text-align: left;">
+                <h3>One God</h3>
+                <p>There is one God, eternally existent in three Persons: Father, Son, and Holy Spirit.</p>
+            </div>
+
+            <div class="badge-card" style="text-align: left;">
+                <h3>Jesus Christ</h3>
+                <p>Jesus is fully God and fully man. He lived a sinless life, died for our sins, was resurrected, and ascended to the Father.</p>
+            </div>
+
+            <div class="badge-card" style="text-align: left;">
+                <h3>Salvation</h3>
+                <p>All people are separated from God by sin but can be freely forgiven and redeemed through faith in Jesus Christ.</p>
+            </div>
+
+            <div class="badge-card" style="text-align: left;">
+                <h3>The Holy Spirit</h3>
+                <p>The Holy Spirit empowers believers to live a godly life and be witnesses for Christ. We believe His gifts are valid for today.</p>
+            </div>
+
+            <div class="badge-card" style="text-align: left;">
+                <h3>Eternity</h3>
+                <p>We believe in the resurrection of both the saved and the lost: the saved to eternal life, and the lost to eternal separation from God.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <style>
+        .staff-photo {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px auto;
+            border: 4px solid #f8fafc;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .staff-role {
+            color: #f97316;
+            font-weight: 700;
+            text-transform: uppercase; font-size: 0.85rem;
+            margin-bottom: 10px; letter-spacing: 1px;
+        }
+        @media (max-width: 768px) {
+            .staff-photo { width: 120px; height: 120px; }
+        }
+    </style>
+
+    <section class="badge-section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #1a1a1a;">Meet Our Team</h2>
+                <div style="width: 60px; height: 4px; background: #f97316; margin: 15px auto;"></div>
+            </div>
+
+            <div class="badge-container">
+                <div class="badge-card">
+                    <img src="https://ui-avatars.com/api/?name=Paul+Santoro&background=f97316&color=fff&size=256" alt="Paul Santoro" class="staff-photo">
+                    <h3 style="margin-bottom: 5px; color: #1a1a1a;">Paul Santoro</h3>
+                    <p class="staff-role">Senior Pastor</p>
+                </div>
+                <div class="badge-card">
+                    <img src="https://ui-avatars.com/api/?name=Jen+Santoro&background=333&color=fff&size=256" alt="Jen Santoro" class="staff-photo">
+                    <h3 style="margin-bottom: 5px; color: #1a1a1a;">Jen Santoro</h3>
+                    <p class="staff-role">Ministry Coordinator</p>
+                </div>
+                 <div class="badge-card">
+                    <img src="https://ui-avatars.com/api/?name=Donny+Clem&background=333&color=fff&size=256" alt="Donny Clem" class="staff-photo">
+                    <h3 style="margin-bottom: 5px; color: #1a1a1a;">Donny Clem</h3>
+                    <p class="staff-role">Elder</p>
+                </div>
+                <div class="badge-card">
+                    <img src="https://ui-avatars.com/api/?name=Guy+Bentley&background=333&color=fff&size=256" alt="Guy Bentley" class="staff-photo">
+                    <h3 style="margin-bottom: 5px; color: #1a1a1a;">Guy Bentley</h3>
+                    <p class="staff-role">Elder</p>
+                </div>
+                <div class="badge-card">
+                    <img src="https://ui-avatars.com/api/?name=Levi+Wright&background=333&color=fff&size=256" alt="Levi Wright" class="staff-photo">
+                    <h3 style="margin-bottom: 5px; color: #1a1a1a;">Levi Wright</h3>
+                    <p class="staff-role">Elder</p>
+                </div>
+                 <div class="badge-card">
+                    <img src="https://ui-avatars.com/api/?name=Danny+Stephany&background=f97316&color=fff&size=256" alt="Danny & Stephany" class="staff-photo">
+                    <h3 style="margin-bottom: 5px; color: #1a1a1a;">Danny & Stephany</h3>
+                    <p class="staff-role">Youth Leaders</p>
+                </div>
+                <div class="badge-card">
+                    <img src="https://ui-avatars.com/api/?name=Amy+Wright&background=333&color=fff&size=256" alt="Amy Wright" class="staff-photo">
+                    <h3 style="margin-bottom: 5px; color: #1a1a1a;">Amy Wright</h3>
+                    <p class="staff-role">Member Care Leader</p>
+                </div>
+                <div class="badge-card">
+                    <img src="https://ui-avatars.com/api/?name=Jenny+Clem&background=333&color=fff&size=256" alt="Jenny Clem" class="staff-photo">
+                    <h3 style="margin-bottom: 5px; color: #1a1a1a;">Jenny Clem</h3>
+                    <p class="staff-role">Secretary</p>
+                </div>
+                <div class="badge-card">
+                    <img src="https://ui-avatars.com/api/?name=Elizabeth+Davis&background=333&color=fff&size=256" alt="Elizabeth Davis" class="staff-photo">
+                    <h3 style="margin-bottom: 5px; color: #1a1a1a;">Elizabeth Davis</h3>
+                    <p class="staff-role">Communications</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: white; padding: 100px 20px;">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            
+            <div class="caleigh-card" style="
+                display: flex; 
+                background: white; 
+                border-radius: 20px; 
+                overflow: hidden; 
+                box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+                min-height: 400px;">
+                
+                <div class="caleigh-visual" style="
+                    flex: 1; 
+                    background: linear-gradient(135deg, #ffb07c 0%, #f67e29 100%); 
+                    display: flex; 
+                    flex-direction: column;
+                    align-items: center; 
+                    justify-content: center; 
+                    padding: 40px; 
+                    color: white; 
+                    text-align: center;">
+                    
+                    <img src="/static/images/Caleighs Place Logo p.png" 
+                         alt="Caleigh's Place Logo" 
+                         style="max-width: 230px; height: auto; margin-bottom: 20px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));">
+
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-bottom: 10px;">
+                        <!-- Caleigh's Place -->
+                    </h2>
+                    <p style="font-size: 1.1rem; opacity: 0.9; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;">
+                        <!-- Child Care & Learning Center -->
+                    </p>
+                </div>
+
+                <div class="caleigh-content" style="
+                    flex: 1.2; 
+                    padding: 60px; 
+                    display: flex; 
+                    flex-direction: column; 
+                    justify-content: center;">
+                    
+                    <h3 style="color: #f97316; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 15px;">
+                        A Ministry of Christ's Church
+                    </h3>
+                    
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin-bottom: 20px; line-height: 1.2;">
+                        "A Home Away From Home"
+                    </h2>
+                    
+                    <p style="color: #555; font-size: 1.05rem; line-height: 1.8; margin-bottom: 30px;">
+                        We provide quality Christian childcare and exceptional educational experiences for children ages 6 weeks through 12 years. 
+                        Named in honor of Caleigh Hildebrandt, our goal is to meet the needs of the whole child—mentally, physically, spiritually, and socially.
+                    </p>
+
+                    <a href="https://caleighsplace.com/" target="_blank" class="btn-caleigh">
+                        Visit CaleighsPlace.com &rarr;
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <style>
+        .btn-caleigh {
+            display: inline-block; 
+            padding: 15px 35px; 
+            background: transparent; 
+            color: #f97316; /* Reverted to Orange */
+            border: 2px solid #f97316;
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+        .btn-caleigh:hover {
+            background: #f97316;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 900px) {
+            .caleigh-card { flex-direction: column; }
+            .caleigh-visual { padding: 60px 20px; }
+            .caleigh-content { padding: 40px 25px; text-align: center; }
+            .btn-caleigh { width: 100%; } 
+        }
+    </style>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Visit</h4>
+                <a href="#">3370 Upper Bellbrook Rd<br>Bellbrook, OH 45305</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="/new-here">New Here</a>
+                <a href="/next-step">Next Steps</a>
+                <a href="/get-connected">Groups</a>
+            </div>
+            <div class="footer-col">
+                <h4>Media</h4>
+                <a href="/watch">Watch Online</a>
+                <a href="/watch">Sermon Archive</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="#">(937) 427-3436</a>
+                <a href="#">admin@ccbellbrook.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
